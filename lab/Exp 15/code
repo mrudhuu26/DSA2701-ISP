@@ -1,0 +1,10 @@
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import os
+key = AESGCM.generate_key(bit_length=128)
+aes = AESGCM(key)
+nonce = os.urandom(12)
+plaintext = b"Confidential laboratory record"
+ciphertext = aes.encrypt(nonce, plaintext, None)
+recovered = aes.decrypt(nonce, ciphertext, None)
+print("Ciphertext bytes:", len(ciphertext))
+print("Recovered:", recovered.decode())
